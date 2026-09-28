@@ -32,12 +32,12 @@ class Peer:
         self.m_port = 0
         self.p_port = 0
         
-        # DHT state
+        # DHTstate
         self.id = -1
         self.ring_size = 0
         self.right_neighbor_ip = ""
         self.right_neighbor_p_port = 0
-        self.local_table = {}  # pos -> record
+        self.local_table = {}  # pos to record
 
     def run(self):
         print("Peer started. Available commands:")
@@ -157,7 +157,7 @@ class Peer:
             # Split carefully to get event_id (first column)
             reader = csv.reader([row_str])
             row = next(reader)
-            event_id = int(row[0])
+            event_id = int(row[7])
             
             pos = event_id % s
             target_id = pos % self.ring_size
